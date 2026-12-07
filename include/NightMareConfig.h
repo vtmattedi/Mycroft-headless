@@ -32,6 +32,11 @@
 #define NM_ENABLE_TIME_SYNC 1
 // The classic ESP32 env uploads over espota, so OTA is the only way to reflash it once installed.
 #define NM_ENABLE_OTA 1
+// Firmware updates streamed over NightMare Network, through Holmes (docs/architecture/ota.md in the library).
+// The image must be signed with a key listed here; the private key stays on the PC that runs nm-ota.
+// ArduinoOTA above stays on as the bench and recovery path, so the library warns about the pair at build time.
+#define NM_ENABLE_OTA_STREAM 1
+#define NM_OTA_TRUSTED_KEYS {"nm-2026", "c2e8de16d8f58ef16b3603985dfbaca8e8ec83fb39587889a7d5f86dfa7738f9"},
 #define NM_ENABLE_HTTP 0
 #define NM_ENABLE_WEBSOCKET 0
 #define NM_ENABLE_LVGL 0
